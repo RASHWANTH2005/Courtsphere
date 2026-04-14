@@ -1,0 +1,99 @@
+/* AI Chat Specific Animations & Styles */
+
+.ai-chat-widget-popup {
+    transform-origin: bottom left;
+    animation: scaleInLeft 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.ai-chat-widget-popup.closing {
+    animation: scaleOutLeft 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes scaleInLeft {
+    0% {
+        opacity: 0;
+        transform: scale(0.95) translateY(10px);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+@keyframes scaleOutLeft {
+    0% {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+    100% {
+        opacity: 0;
+        transform: scale(0.95) translateY(10px);
+    }
+}
+
+/* Typing Indicator Animation */
+.ai-typing-dot {
+    width: 6px;
+    height: 6px;
+    background-color: #8b5cf6; /* Violet */
+    border-radius: 50%;
+    display: inline-block;
+    animation: bounceDelay 1.4s infinite ease-in-out both;
+}
+
+.ai-typing-dot:nth-child(1) {
+    animation-delay: -0.32s;
+}
+
+.ai-typing-dot:nth-child(2) {
+    animation-delay: -0.16s;
+}
+
+@keyframes bounceDelay {
+    0%, 80%, 100% {
+        transform: scale(0);
+        opacity: 0.4;
+    }
+    40% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+/* AI Message Bubble Glow */
+.ai-message-bubble {
+    background: linear-gradient(135deg, #f3e8ff 0%, #e0e7ff 100%);
+    border: 1px solid #ddd6fe;
+    position: relative;
+    box-shadow: 0 4px 15px rgba(139, 92, 246, 0.05);
+}
+
+.ai-greeting-bubble {
+    animation: floatIn 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes floatIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Scrollbar customization for AI chat */
+.ai-chat-scroll::-webkit-scrollbar {
+    width: 4px;
+}
+.ai-chat-scroll::-webkit-scrollbar-track {
+    background: transparent;
+}
+.ai-chat-scroll::-webkit-scrollbar-thumb {
+    background-color: #ddd6fe;
+    border-radius: 4px;
+}
+.ai-chat-scroll:hover::-webkit-scrollbar-thumb {
+    background-color: #c4b5fd;
+}
